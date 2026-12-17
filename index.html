@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8b19f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ST BODY ЗП">
+<title>ST</title>
+<style>
+:root{--bg:#f7f3ef;--paper:#fffdfb;--ink:#493d35;--muted:#9b8b80;--accent:#bda28f;--accent2:#e9ded5;--line:#eee5de;--green:#66816d;--danger:#a85e55;--shadow:0 8px 28px rgba(90,65,48,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.app{max-width:620px;margin:auto;min-height:100dvh;padding:20px 16px 34px}.brand{text-align:center;padding:14px 0 20px}.brand-mark{font-family:Georgia,serif;font-size:36px;letter-spacing:5px;color:var(--accent);line-height:1}.brand-sub{font-family:Georgia,serif;letter-spacing:3px;font-size:12px;color:var(--muted);margin-top:5px}.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.topline h1{font-size:22px;font-weight:600;margin:0}.date{font-size:13px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#eee7e1;padding:5px;border-radius:15px;margin-bottom:16px}.tab{border:0;background:transparent;color:var(--muted);padding:11px 5px;border-radius:11px;font-size:14px}.tab.active{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px #5a413012}
+.card{background:var(--paper);border:1px solid #f0e9e3;border-radius:19px;padding:16px;margin-bottom:13px;box-shadow:var(--shadow)}.hero{background:linear-gradient(135deg,#e9e0d8,#f7f1eb);border:0}.eyebrow{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}.amount{font-size:34px;font-weight:650;letter-spacing:-1px;margin:5px 0}.sub{font-size:13px;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#faf7f4;border-radius:14px;padding:12px}.stat strong{display:block;font-size:20px;margin-top:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title{font-size:16px;font-weight:650;margin:2px 0 12px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}select,input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffdfb;color:var(--ink);font-size:15px;min-height:44px}button{font:inherit;cursor:pointer}.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--ink);color:white;font-weight:600}.btn.secondary{background:var(--accent2);color:var(--ink)}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#f6e9e6;color:var(--danger)}.btn.full{width:100%}.procedure{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.procedure:last-child{border:0}.procedure small{display:block;color:var(--muted);margin-top:3px}.procedure input{width:72px;min-height:38px;padding:7px;text-align:center}.chip{font-size:11px;background:#eee5de;color:#7d6758;padding:4px 8px;border-radius:20px}.entry{padding:13px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry-name{font-weight:600}.entry-detail{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}.entry-pay{font-weight:700;color:var(--green);white-space:nowrap}.actions{display:flex;gap:7px;margin-top:9px}.actions .btn{padding:7px 10px;font-size:12px}.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:14px}.hidden{display:none!important}.month-head{display:flex;gap:8px;align-items:center}.month-head input{flex:1}.total-line{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.footer{text-align:center;color:#ad9d92;font-size:11px;padding:12px}
+@media(min-width:520px){.app{padding-top:28px}.brand{padding-top:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="brand"><div class="brand-mark">ST</div><div class="brand-sub">BODY</div></header>
+  <div class="topline"><h1 id="pageTitle">Мій день</h1><div class="date" id="todayLabel"></div></div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="day">День</button>
+    <button class="tab" data-tab="month">Місяць</button>
+    <button class="tab" data-tab="settings">Налаштування</button>
+  </nav>
+
+  <section id="dayView">
+    <div class="card hero">
+      <div class="eyebrow">Твій заробіток за день</div>
+      <div class="amount" id="dayPay">0 ₴</div>
+      <div class="sub" id="dayMeta">0 клієнтів · 0 процедур</div>
+    </div>
+    <div class="card">
+      <div class="row"><div class="section-title">Робоча дата</div><input id="workDate" type="date" style="width:auto;min-width:145px"></div>
+    </div>
+    <div class="card">
+      <div class="section-title">Додати запис</div>
+      <div class="field"><label>Прайс</label><select id="gender"><option value="women">Жіночий</option><option value="men">Чоловічий</option></select></div>
+      <div class="field"><label>Процедура</label><select id="procedure"></select></div>
+      <div class="row"><div class="field" style="flex:1"><label>Кількість</label><input id="quantity" type="number" min="1" max="30" value="1"></div><div class="field" style="flex:1"><label>Вартість за прайсом</label><input id="unitPrice" readonly value="—"></div></div>
+      <button class="btn full" id="addProcedure">＋ Додати процедуру до клієнта</button>
+      <div id="cart" style="margin-top:12px"></div>
+      <div class="row total-line"><span class="sub">Зарплата за цей запис</span><strong id="cartPay">0 ₴</strong></div>
+      <button class="btn full" id="saveEntry" style="margin-top:13px">Зберегти запис клієнта</button>
+      <button class="btn outline full hidden" id="cancelEdit" style="margin-top:8px">Скасувати редагування</button>
+    </div>
+    <div class="card">
+      <div class="row"><div class="section-title">Записи за день</div><span class="chip" id="entryCount">0 записів</span></div>
+      <div id="entries"></div>
+    </div>
+  </section>
+
+  <section id="monthView" class="hidden">
+    <div class="card">
+      <div class="section-title">Статистика за місяць</div>
+      <div class="field"><label>Обрати місяць</label><input id="monthPicker" type="month"></div>
+      <div class="hero" style="padding:16px;border-radius:14px">
+        <div class="eyebrow">Заробіток за місяць</div><div class="amount" id="monthPay">0 ₴</div>
+        <div class="sub" id="monthMeta">0 робочих днів</div>
+      </div>
+      <div class="section-title" style="margin-top:17px">Виплати за періодами</div>
+      <div class="stats">
+        <div class="stat"><span class="sub">Перша частина · 1–15</span><strong id="firstHalfPay">0 ₴</strong><span class="sub" id="firstHalfMeta">0 клієнтів · 0 процедур</span></div>
+        <div class="stat"><span class="sub">Друга частина · 16–кінець</span><strong id="secondHalfPay">0 ₴</strong><span class="sub" id="secondHalfMeta">0 клієнтів · 0 процедур</span></div>
+      </div>
+      <div class="stats" style="margin-top:10px">
+        <div class="stat"><span class="sub">Клієнтів за місяць</span><strong id="monthClients">0</strong></div>
+        <div class="stat"><span class="sub">Процедур за місяць</span><strong id="monthProcedures">0</strong></div>
+        <div class="stat"><span class="sub">Оборот за прайсом</span><strong id="monthRevenue">0 ₴</strong></div>
+        <div class="stat"><span class="sub">Середня ЗП / день</span><strong id="monthAverage">0 ₴</strong></div>
+      </div>
+    </div>
+    <div class="card"><div class="section-title">Дні місяця</div><div id="monthDays"></div></div>
+  </section>
+
+  <section id="settingsView" class="hidden">
+    <div class="card">
+      <div class="section-title">Правила розрахунку</div>
+      <div class="field"><label>Твій відсоток</label><input value="14%" disabled></div>
+      <p class="sub">Зарплата завжди рахується від повної вартості процедури за прайсом. Акції та знижки не змінюють суму.</p>
+    </div>
+    <div class="card">
+      <div class="section-title">Резервна копія</div>
+      <p class="sub">Записи зберігаються в пам'яті браузера на цьому пристрої. Експортуй копію регулярно, щоб не втратити історію під час очищення Safari або зміни телефона.</p>
+      <button class="btn full" id="exportData">Експортувати резервну копію</button>
+      <div class="field" style="margin-top:12px"><label>Відновити з резервної копії</label><input id="importFile" type="file" accept="application/json"></div>
+    </div>
+    <div class="card">
+      <div class="section-title">Прайси</div><p class="sub">Використовуються надані тобою ціни жіночого та чоловічого прайсів. За потреби їх можна буде змінити в наступній версії.</p>
+      <div id="priceList"></div>
+    </div>
+  </section>
+  <div class="footer">ST · Особистий калькулятор зарплати · 14%</div>
+</div>
+<script>
+const RATE = 0.14;
+const PRICES = {
+ women: [
+ ["Верхня губа",300],["Шия",300],["Підборіддя",300],["Обличчя",700],["Пахви",450],["Руки до ліктя",700],["Руки повністю",900],["Ареоли",300],["Лінія живота",300],["Живіт",700],["Бікіні глибоке",1000],["Бікіні класичне",550],["Статеві губи",500],["Зона лобка",500],["Міжсідничка",300],["Сідниці",750],["Пальці рук",300],["Пальці ніг",300],["Коліна",450],["Ноги до коліна",900],["Ноги з колінами",1100],["Стегна",1000],["Повністю ноги",1850]
+ ],
+ men: [
+ ["Верхня губа",400],["Підборіддя",400],["Обличчя",900],["Шия",500],["Щоки",400],["Пахви",550],["Руки",1200],["Плечі",1100],["Лінія живота",400],["Живіт",1000],["Груди",1100],["Спина повністю",2000],["Поперек",900],["Бікіні глибоке",2000],["Зона лобка",1100],["Міжсіднична складка",500],["Сідниці",1100],["Ноги з коліном",1500],["Ноги повністю",2500]
+ ]
+};
+const $ = id => document.getElementById(id);
+const money = n => Math.round(n).toLocaleString('uk-UA')+' ₴';
+const today = () => {const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let data = loadData(), cart=[], editingId=null;
+function loadData(){try{return JSON.parse(localStorage.getItem('stbody_salary_v1')||'{"entries":[]}')}catch(e){return {entries:[]}}}
+function persist(){localStorage.setItem('stbody_salary_v1',JSON.stringify(data))}
+function dateLabel(s){if(!s)return '';let [y,m,d]=s.split('-');return `${d}.${m}.${y}`}
+function getPrice(g,n){return (PRICES[g]||[]).find(x=>x[0]===n)?.[1]||0}
+function populateProcedures(){const g=$('gender').value; $('procedure').innerHTML=PRICES[g].map(([n,p])=>`<option value="${n}">${n} — ${p} ₴</option>`).join(''); updateUnitPrice()}
+function updateUnitPrice(){$('unitPrice').value=money(getPrice($('gender').value,$('procedure').value))}
+function renderCart(){ $('cart').innerHTML=cart.length?cart.map((x,i)=>`<div class="procedure"><div>${x.name}<small>${x.qty} × ${money(x.price)}</small></div><div class="row"><strong>${money(x.qty*x.price)}</strong><button class="btn danger" data-remove="${i}" style="padding:6px 9px">×</button></div></div>`).join(''):'<div class="empty">Поки немає доданих процедур</div>'; $('cartPay').textContent=money(cart.reduce((s,x)=>s+x.qty*x.price,0)*RATE);document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);renderCart()})}
+function renderDay(){const date=$('workDate').value;const list=data.entries.filter(e=>e.date===date);const rev=list.reduce((s,e)=>s+e.items.reduce((a,x)=>a+x.qty*x.price,0),0);const proc=list.reduce((s,e)=>s+e.items.reduce((a,x)=>a+x.qty,0),0);$('dayPay').textContent=money(rev*RATE);$('dayMeta').textContent=`${list.length} клієнтів · ${proc} процедур`;$('entryCount').textContent=`${list.length} записів`;$('entries').innerHTML=list.length?list.map(e=>{let sum=e.items.reduce((s,x)=>s+x.qty*x.price,0);return `<div class="entry"><div class="row"><div class="entry-name">Клієнтський запис</div><div class="entry-pay">${money(sum*RATE)}</div></div><div class="entry-detail">${e.gender==='women'?'Жіночий прайс':'Чоловічий прайс'} · ${e.items.map(x=>`${x.name} × ${x.qty}`).join(', ')}<br>За прайсом: ${money(sum)}</div><div class="actions"><button class="btn secondary" data-edit="${e.id}">Редагувати</button><button class="btn danger" data-delete="${e.id}">Видалити</button></div></div>`}).join(''):'<div class="empty">На цю дату записів ще немає</div>';
+document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editEntry(b.dataset.edit));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Видалити цей запис?')){data.entries=data.entries.filter(e=>e.id!==b.dataset.delete);persist();renderDay();renderMonth()}})}
+function clearEditor(){cart=[];editingId=null;$('saveEntry').textContent='Зберегти запис клієнта';$('cancelEdit').classList.add('hidden');renderCart()}
+function editEntry(id){const e=data.entries.find(x=>x.id===id);if(!e)return;editingId=id;$('gender').value=e.gender;populateProcedures();cart=e.items.map(x=>({...x}));$('saveEntry').textContent='Зберегти зміни';$('cancelEdit').classList.remove('hidden');renderCart();window.scrollTo({top:0,behavior:'smooth'})}
+function renderMonth(){
+ const month=$('monthPicker').value;
+ const list=data.entries.filter(e=>e.date.startsWith(month));
+ let revenue=0,clients=list.length,procedures=0;
+ const days={}, halves=[{revenue:0,clients:0,procedures:0},{revenue:0,clients:0,procedures:0}];
+ list.forEach(e=>{
+   const sum=e.items.reduce((s,x)=>s+x.qty*x.price,0);
+   revenue+=sum;
+   const count=e.items.reduce((s,x)=>s+x.qty,0);
+   procedures+=count;
+   const day=Number(e.date.slice(8,10));
+   const half=day<=15?halves[0]:halves[1];
+   half.revenue+=sum;half.clients+=1;half.procedures+=count;
+   days[e.date]=(days[e.date]||0)+sum*RATE;
+ });
+ const workdays=Object.keys(days).length;
+ $('monthPay').textContent=money(revenue*RATE);
+ $('monthMeta').textContent=`${workdays} робочих днів`;
+ $('firstHalfPay').textContent=money(halves[0].revenue*RATE);
+ $('firstHalfMeta').textContent=`${halves[0].clients} клієнтів · ${halves[0].procedures} процедур`;
+ $('secondHalfPay').textContent=money(halves[1].revenue*RATE);
+ $('secondHalfMeta').textContent=`${halves[1].clients} клієнтів · ${halves[1].procedures} процедур`;
+ $('monthClients').textContent=clients;
+ $('monthProcedures').textContent=procedures;
+ $('monthRevenue').textContent=money(revenue);
+ $('monthAverage').textContent=money(workdays?revenue*RATE/workdays:0);
+ $('monthDays').innerHTML=workdays?Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,p])=>`<div class="row entry"><span>${dateLabel(d)}</span><strong class="entry-pay">${money(p)}</strong></div>`).join(''):'<div class="empty">За цей місяць записів немає</div>';
+}
+function showTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('dayView').classList.toggle('hidden',tab!=='day');$('monthView').classList.toggle('hidden',tab!=='month');$('settingsView').classList.toggle('hidden',tab!=='settings');$('pageTitle').textContent=tab==='day'?'Мій день':tab==='month'?'Мій місяць':'Налаштування';if(tab==='month')renderMonth()}
+function renderPrices(){$('priceList').innerHTML=['women','men'].map(g=>`<div style="margin:12px 0"><strong>${g==='women'?'Жіночий прайс':'Чоловічий прайс'}</strong><div class="entry-detail">${PRICES[g].map(x=>`${x[0]} — ${x[1]} ₴`).join(' · ')}</div></div>`).join('')}
+$('gender').onchange=populateProcedures;$('procedure').onchange=updateUnitPrice;$('addProcedure').onclick=()=>{let name=$('procedure').value,qty=Math.max(1,Math.min(30,parseInt($('quantity').value)||1)),price=getPrice($('gender').value,name);if(!name||!price)return;cart.push({name,qty,price});$('quantity').value=1;renderCart()};
+$('saveEntry').onclick=()=>{if(!cart.length){alert('Спочатку додай хоча б одну процедуру.');return}let entry={id:editingId||String(Date.now()),date:$('workDate').value,gender:$('gender').value,items:cart.map(x=>({...x}))};if(editingId)data.entries=data.entries.map(e=>e.id===editingId?entry:e);else data.entries.push(entry);persist();clearEditor();renderDay();renderMonth()};
+$('cancelEdit').onclick=clearEditor;$('workDate').onchange=renderDay;$('monthPicker').onchange=renderMonth;document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),entries:data.entries},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='st-body-zarplata-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.entries))throw Error();if(confirm(`Імпортувати ${obj.entries.length} записів? Поточні записи буде замінено.`)){data={entries:obj.entries};persist();renderDay();renderMonth();alert('Резервну копію відновлено.')}}catch(err){alert('Не вдалося прочитати файл резервної копії.')}e.target.value=''};
+$('workDate').value=today();$('monthPicker').value=today().slice(0,7);$('todayLabel').textContent=dateLabel(today());populateProcedures();renderCart();renderDay();renderMonth();renderPrices();
+</script>
+</body>
+</html>
